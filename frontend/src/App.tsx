@@ -20,6 +20,7 @@ const KnowledgeHub = lazy(() => import('./pages/KnowledgeHub'))
 const Blogs = lazy(() => import('./pages/Blogs'))
 const BlogDetail = lazy(() => import('./pages/BlogDetail'))
 const Contact = lazy(() => import('./pages/Contact'))
+const OurTeam = lazy(() => import('./pages/OurTeam'))
 
 // Auth pages (lazy-loaded)
 const Login = lazy(() => import('./pages/auth/Login'))
@@ -420,6 +421,8 @@ export default function App() {
             <Route path="/blogs/:slug" component={BlogDetail} />
             <Route path="/knowledge/blogs" component={Blogs} />
             <Route path="/contact" component={Contact} />
+            <Route path="/team" component={OurTeam} />
+            <Route path="/team/:slug" component={OurTeam} />
             <Route path="/login" component={Login} />
             <Route path="/register" component={Register} />
             <Route path="/verify-otp" component={VerifyOTP} />
