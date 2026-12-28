@@ -17,6 +17,7 @@ export const navConfig: NavLink[] = [
   { label: 'Ecosystem', href: '/ecosystem' },
   { label: 'Why Us', href: '/differentiator' },
   { label: 'Core Values', href: '/core-values' },
+  { label: 'Team', href: '/team' },
 ]
 
 export const authLinks = {
