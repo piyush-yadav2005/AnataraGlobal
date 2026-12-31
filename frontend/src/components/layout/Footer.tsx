@@ -1,5 +1,6 @@
 import { Link } from 'wouter'
 import { Phone, MapPin, ExternalLink } from 'lucide-react'
+import { navConfig } from './navConfig'
 
 function LinkedInIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
@@ -9,18 +10,7 @@ function LinkedInIcon({ className, style }: { className?: string; style?: React.
   )
 }
 
-const quickLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Services', href: '/services' },
-  { label: 'Target Audience', href: '/services#target-audience' },
-  { label: 'Blogs', href: '/blogs' },
-  { label: 'Resources', href: '/knowledge' },
-  { label: 'Why Us', href: '/#why-us' },
-  { label: 'Core Values', href: '/#core-values' },
-  { label: 'Ecosystem', href: '/#ecosystem' },
-  { label: 'Team', href: '/team' },
-  { label: 'Contact', href: '/contact' },
-]
+const quickLinks = navConfig.filter((item): item is { label: string; href: string } => Boolean(item.href))
 
 export default function Footer() {
   return (
