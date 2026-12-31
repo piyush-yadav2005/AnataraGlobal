@@ -12,12 +12,9 @@ export const navConfig: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'Blogs', href: '/blogs' },
-  { label: 'Knowledge Hub', href: '/knowledge' },
-  { label: 'Target Audience', href: '/target-audience' },
-  { label: 'Ecosystem', href: '/ecosystem' },
-  { label: 'Why Us', href: '/differentiator' },
-  { label: 'Core Values', href: '/core-values' },
+  { label: 'Resources', href: '/knowledge' },
   { label: 'Team', href: '/team' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export const authLinks = {

@@ -29,7 +29,7 @@ export default function Differentiator() {
   return (
     <>
       {/* ── Hero (left: content, right: journey timeline) ── */}
-      <section className="relative min-h-screen overflow-hidden pt-28 pb-16" style={{ backgroundColor: '#FFF8F2' }}>
+      <section className="relative overflow-hidden py-20" style={{ backgroundColor: '#FFF8F2' }}>
         <div className="absolute top-0 left-0 w-full h-px" style={{ background: 'linear-gradient(to right, transparent, var(--color-accent), transparent)' }} />
         <div className="mx-auto relative w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">

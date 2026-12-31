@@ -1,5 +1,7 @@
 import { Link } from 'wouter'
 import { motion } from 'framer-motion'
+import TargetAudience from './TargetAudience'
+import Solutions from './Solutions'
 import {
   ArrowRight,
   BookOpen,
@@ -531,6 +533,13 @@ export default function Services() {
           </div>
         </div>
       </section>
+
+      <div id="target-audience" className="scroll-mt-20">
+        <TargetAudience />
+      </div>
+      <div id="solutions" className="scroll-mt-20">
+        <Solutions />
+      </div>
     </>
   )
 }

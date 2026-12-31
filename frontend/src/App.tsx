@@ -1,4 +1,4 @@
-import { Route, Switch, useLocation } from 'wouter'
+import { Route, Switch, Redirect, useLocation } from 'wouter'
 import { Suspense, lazy, useEffect } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -11,11 +11,6 @@ import { useAuth } from './lib/auth-context'
 
 // Secondary public pages (lazy-loaded)
 const Services = lazy(() => import('./pages/Services'))
-const Solutions = lazy(() => import('./pages/Solutions'))
-const TargetAudience = lazy(() => import('./pages/TargetAudience'))
-const Ecosystem = lazy(() => import('./pages/Ecosystem'))
-const Differentiator = lazy(() => import('./pages/Differentiator'))
-const CoreValues = lazy(() => import('./pages/CoreValues'))
 const KnowledgeHub = lazy(() => import('./pages/KnowledgeHub'))
 const Blogs = lazy(() => import('./pages/Blogs'))
 const BlogDetail = lazy(() => import('./pages/BlogDetail'))
@@ -89,6 +84,18 @@ function NavbarWithAuth() {
   return <Navbar isAuthenticated={isAuthenticated} />
 }
 
+function HashRedirect({ to, hash }: { to: string; hash: string }) {
+  const [, setLocation] = useLocation()
+  useEffect(() => {
+    setLocation(to, { replace: true })
+    window.setTimeout(() => {
+      window.history.replaceState(null, '', `${to}#${hash}`)
+      document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 120)
+  }, [to, hash, setLocation])
+  return null
+}
+
 export default function App() {
   const [location] = useLocation()
   const isDashboard = location.startsWith('/dashboard')
@@ -98,6 +105,16 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    const hash = window.location.hash.replace('#', '')
+    if (hash) {
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(hash)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }, 120)
+      return () => window.clearTimeout(timer)
+    }
     window.scrollTo(0, 0)
     document.documentElement.scrollTop = 0
     document.body.scrollTop = 0
@@ -406,15 +423,15 @@ export default function App() {
           <Suspense fallback={<RouteFallback />}>
           <Switch>
             <Route path="/" component={About} />
-            <Route path="/about" component={About} />
+            <Route path="/about">{() => <Redirect to="/" />}</Route>
             <Route path="/services" component={Services} />
-            <Route path="/solutions" component={Solutions} />
-            <Route path="/target-audience" component={TargetAudience} />
-            <Route path="/ecosystem" component={Ecosystem} />
-            <Route path="/differentiator" component={Differentiator} />
-            <Route path="/core-values" component={CoreValues} />
+            <Route path="/solutions">{() => <HashRedirect to="/services" hash="solutions" />}</Route>
+            <Route path="/target-audience">{() => <HashRedirect to="/services" hash="target-audience" />}</Route>
+            <Route path="/ecosystem">{() => <HashRedirect to="/" hash="ecosystem" />}</Route>
+            <Route path="/differentiator">{() => <HashRedirect to="/" hash="why-us" />}</Route>
+            <Route path="/core-values">{() => <HashRedirect to="/" hash="core-values" />}</Route>
             <Route path="/knowledge" component={KnowledgeHub} />
-            <Route path="/knowledge-hub" component={KnowledgeHub} />
+            <Route path="/knowledge-hub">{() => <Redirect to="/knowledge" />}</Route>
             <Route path="/blog" component={Blogs} />
             <Route path="/blog/:slug" component={BlogDetail} />
             <Route path="/blogs" component={Blogs} />

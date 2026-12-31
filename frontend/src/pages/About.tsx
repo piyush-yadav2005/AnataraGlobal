@@ -6,6 +6,9 @@ import GrowthFramework from '../components/about/GrowthFramework'
 import ServicesSection from '../components/about/ServicesSection'
 import FutureRoadmap from '../components/about/FutureRoadmap'
 import ResourcesSection from '../components/about/ResourcesSection'
+import Differentiator from './Differentiator'
+import CoreValues from './CoreValues'
+import Ecosystem from './Ecosystem'
 
 export default function About() {
   return (
@@ -18,6 +21,15 @@ export default function About() {
       <ServicesSection />
       <FutureRoadmap />
       <ResourcesSection />
+      <div id="why-us" className="scroll-mt-20">
+        <Differentiator />
+      </div>
+      <div id="core-values" className="scroll-mt-20">
+        <CoreValues />
+      </div>
+      <div id="ecosystem" className="scroll-mt-20">
+        <Ecosystem />
+      </div>
     </div>
   )
 }

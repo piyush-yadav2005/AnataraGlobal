@@ -12,12 +12,13 @@ function LinkedInIcon({ className, style }: { className?: string; style?: React.
 const quickLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
+  { label: 'Target Audience', href: '/services#target-audience' },
   { label: 'Blogs', href: '/blogs' },
-  { label: 'Target Audience', href: '/target-audience' },
-  { label: 'Ecosystem', href: '/ecosystem' },
-  { label: 'Why Us', href: '/differentiator' },
-  { label: 'Core Values', href: '/core-values' },
-  { label: 'Knowledge Hub', href: '/knowledge' },
+  { label: 'Resources', href: '/knowledge' },
+  { label: 'Why Us', href: '/#why-us' },
+  { label: 'Core Values', href: '/#core-values' },
+  { label: 'Ecosystem', href: '/#ecosystem' },
+  { label: 'Team', href: '/team' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -142,7 +143,7 @@ export default function Footer() {
           </p>
           <div className="flex gap-6 text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>
             <Link href="/contact" className="transition-all hover:underline" style={{ color: 'inherit' }} onMouseEnter={(e) => e.currentTarget.style.color = '#FD7C06'} onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>Strategy Assessment</Link>
-            <Link href="/ecosystem" className="transition-all hover:underline" style={{ color: 'inherit' }} onMouseEnter={(e) => e.currentTarget.style.color = '#FD7C06'} onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>BVG Ecosystem</Link>
+            <Link href="/#ecosystem" className="transition-all hover:underline" style={{ color: 'inherit' }} onMouseEnter={(e) => e.currentTarget.style.color = '#FD7C06'} onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>BVG Ecosystem</Link>
           </div>
         </div>
       </div>

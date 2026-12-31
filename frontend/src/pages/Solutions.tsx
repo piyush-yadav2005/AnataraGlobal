@@ -86,7 +86,7 @@ export default function Solutions() {
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[65vh] flex items-center overflow-hidden bg-gradient-to-br from-deep-navy via-deep-navy-dark to-deep-navy pt-28 pb-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-deep-navy via-deep-navy-dark to-deep-navy py-20">
         <div className="absolute inset-0">
           <div className="absolute top-20 left-10 w-80 h-80 rounded-full bg-emerald/10 blur-3xl animate-pulse-glow" />
           <div className="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-gold/10 blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />

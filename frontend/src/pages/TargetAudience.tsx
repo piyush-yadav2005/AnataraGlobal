@@ -237,7 +237,7 @@ export default function TargetAudience() {
   return (
     <>
       {/* ── Hero (left: content, right: graph animation) ── */}
-      <section className="relative min-h-[82vh] flex items-center overflow-hidden pt-28 pb-16" style={{ backgroundColor: '#FFF8F2' }}>
+      <section className="relative overflow-hidden py-20" style={{ backgroundColor: '#FFF8F2' }}>
         <div className="absolute top-0 left-0 w-full h-px" style={{ background: 'linear-gradient(to right, transparent, var(--color-accent), transparent)' }} />
         <div className="mx-auto relative max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">

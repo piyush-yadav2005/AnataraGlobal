@@ -6,7 +6,6 @@ import {
 } from 'lucide-react'
 import ResourcesSection from '../components/about/ResourcesSection'
 import BrandClosingCTA from '../components/about/BrandClosingCTA'
-import ContactSection from '../components/about/ContactSection'
 import { blogsData } from '../data/blogsData'
 
 const knowledgeCategories = [
@@ -292,7 +291,6 @@ export default function KnowledgeHub() {
 
       <ResourcesSection />
       <BrandClosingCTA />
-      <ContactSection />
     </>
   )
 }
